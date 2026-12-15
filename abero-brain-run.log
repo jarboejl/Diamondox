@@ -1,0 +1,26 @@
+=== JAIC-SkewMLWR V2-1 (Job 18 implementation, Carbon) ===
+RESEARCH ARTIFACT ONLY. Not for production; not for the wallet.
+Historical generic attack-cost model delta vs ML-KEM-768: -1.7 modelled bits;
+not an equivalence claim; no security category established.
+PK 1312 B | CT 1440 B | SS 32 B (V1: 992 / 1088 / 32)
+Round-trips (KAT path): 200/200
+SHAKE256 known-answer vectors vs independent implementation: 3/3
+Implicit rejection, negative KAT vectors: 600/600 equal KDF(R(z||c'), H(c')); 600/600 differ from honest ss
+Full single-bit sweep (34560 bits across first 3 keys): 34560/34560 formula; 34560/34560 differ from honest ss
+Wrong-key test (200 rounds): 200/200 equal the formula under the OTHER key; 200/200 differ from honest ss
+Empirical decapsulation-failure sample: 0 observed failures in 2000 round-trips
+  NOTE: Modelled baseline log2 DFR is -232.966041 under the grain-8 MLWR-only law
+        (V2-SPEC-v3 §1.4; verifier: tools/verify_dfr_pin.py).  At that rate, zero
+        failures are expected in any feasible sample.  This run's absence of
+        failures is a code sanity check and NOT evidence that the modelled rate
+        is correct.  The exact 95% Clopper-Pearson upper bound for 0 failures in
+        2000 trials is 2^-9.384 (Ledger F-08).
+Drop wipe, SecretKey (s_a, z nonzero before, zero after): OK
+Drop wipe, Shake256 state (nonzero before, zero after): OK
+Job 18 primary transcript (SHAKE256-32) = 2DC3862E03C5CE10BCC308BC5FCEBD3D465C01B2132E821B55327752C4B6A359  [MATCHES embedded golden]
+Job 19 transcript V2 (SHAKE256-32, absorbs ss_alice) = C52B89128C8C050846BF09901A13393C8BB8D2528C94827C094DBE6F316E4ED4  [MATCHES embedded golden]
+Decode-boundary check (§3.3): 6/6
+Cross-version slice rejection (CV-01/CV-02): 2/2 LEN-REJECT; separates from valid reject: true
+RNG smoke tests: 4/4
+Latency (informational, x86_64, release): KeyGen 296.7 us | Encaps 342.1 us | Decaps 381.8 us
+SELF-TEST: ALL CHECKS PASSED
